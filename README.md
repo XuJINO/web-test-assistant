@@ -1,0 +1,103 @@
+# Web UI自动化测试助手
+
+本科毕业设计主体工程：以自然语言需求为入口，生成结构化YAML用例，经校验和用户确认后，通过真实MCP工具链驱动Playwright执行，保存逐步截图与断言报告。
+
+## 已实现的主体功能
+
+- 自建酒店预订演示网站：酒店搜索、登录成功/失败、预订表单必填校验。
+- YAML受控中间表示：7种动作，Zod + YAML三层校验，错误定位和最多2次模型校验反馈。
+- 生成模式：OpenAI兼容大模型API；未配置密钥时明确标注为离线模板，不冒充模型输出。
+- MCP：官方`@modelcontextprotocol/sdk`，真实客户端/服务端，9个工具，支持能力发现和参数校验。
+- 执行器：Playwright确定性定位、输入、点击、等待、提取和断言；可选Midscene语义适配器。
+- 执行安全：确认记录绑定用例SHA-256和项目环境，HMAC签名、10分钟有效期、修改后重新确认、站点白名单。
+- 报告：SQLite保存执行快照和步骤记录，逐步截图、实际/预期结果、耗时、首个失败定位、取消任务。
+- Vue 3工作台：需求输入、YAML编辑校验、保存、确认执行、历史任务、报告展示。
+
+## 快速启动
+
+要求：Node.js 22.12+（已在Node 24验证）、Windows PowerShell。
+
+```powershell
+cd web-test-assistant
+npm install
+npx playwright install chromium
+npm run build
+npm run seed
+npm start
+```
+
+打开：http://127.0.0.1:3000
+
+演示网站：http://127.0.0.1:3000/demo/
+
+也可以运行`./start.ps1`。开发模式（前端热更新）运行`./start-dev.ps1`，访问http://127.0.0.1:5173 。
+
+### 操作步骤
+
+1. 输入需求，例如“测试酒店搜索功能，城市为上海，验证结果列表至少包含一家酒店”。
+2. 点击“生成候选用例”。无密钥时界面会显示“离线演示模板”。
+3. 检查或修改YAML，点击“校验YAML”，再点击“保存用例”。
+4. 校验通过后点击“确认并执行”。修改YAML后必须重新保存和确认。
+5. 右侧查看步骤状态、截图、断言与失败定位。
+
+## 大模型API配置
+
+系统读取OpenAI兼容的`/chat/completions`接口：
+
+```powershell
+$env:LLM_API_KEY='你的密钥'
+$env:LLM_BASE_URL='https://api.openai.com/v1'
+$env:LLM_MODEL='你的模型名'
+npm start
+```
+
+`.env.example`提供配置样例；不会自动加载`.env`，避免意外覆盖环境。真实密钥不要写入仓库、PPT或论文。
+
+生成模块最多尝试3次：首次生成 + 2次校验反馈。仍未通过则转人工编辑，不无限循环。当前prompt针对演示网站已知定位器，不宣称通用业务理解能力。
+
+## MCP工具
+
+| 工具 | 类型 | 用途 |
+|---|---|---|
+| list_projects | 只读 | 查询项目与环境白名单 |
+| get_case | 只读 | 查询用例、YAML与哈希 |
+| validate_case | 只读 | YAML与语义校验 |
+| save_case | 写入 | 保存用例内容 |
+| authorize_test_run | 写入 | 创建用户执行确认 |
+| start_test_run | 写入 | 验证授权并创建执行任务 |
+| get_run_status | 只读 | 查询任务状态 |
+| get_run_report | 只读 | 查询报告与首个失败步骤 |
+| cancel_test_run | 写入 | 请求取消任务 |
+
+当前使用InMemory传输，适合单进程完整演示和论文实验；不是对外开放的HTTP MCP端点。MCP不是浏览器框架，实际浏览器控制由Playwright完成。
+
+## 工程结构
+
+```text
+shared/case-schema.ts  YAML/Zod契约与校验
+server/generator.ts    模型API、离线模板、有限校验反馈
+server/database.ts     SQLite与授权、执行快照
+server/mcp.ts          MCP服务端、客户端和9个工具
+server/executor.ts     Playwright执行、截图与断言
+server/http.ts         HTTP API、静态资源服务
+src/                   Vue 3工作台
+demo-site/             独立被测酒店网站
+tests/                 单元、授权和端到端测试
+```
+
+## 验证命令
+
+```powershell
+npm run check       # TypeScript与Vue类型检查
+npm test            # YAML校验、MCP、授权与防篡改测试
+npm run test:e2e    # 真实Chromium端到端与失败定位
+npm run build       # 生产构建
+```
+
+## 当前边界与后续工作
+
+- 已完成主体流程，但不等于大模型实验已完成。未提供API密钥时，只验证离线模板和真实执行链路。
+- Midscene适配器按可选模块实现；当前未安装或验证特定Midscene版本，默认使用确定性selector。
+- 未做用户登录、公网多租户、移动端、分布式队列和自动修复；不应直接暴露到公网。
+- 生产部署请修改`AUTH_SECRET`，并将项目白名单限制在授权测试环境。
+- 研究实验还需准备30—50条人工需求，对比普通提示词、结构化约束和校验反馈，记录结构有效率、断言正确性、执行通过率和人工修改成本。

@@ -1,0 +1,36 @@
+{
+  "name": "web-test-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "基于大语言模型与MCP的Web UI自动化测试助手",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "tsx server/index.ts",
+    "build": "tsc -p tsconfig.server.json && vite build",
+    "start": "node dist-server/server/index.js",
+    "preview": "vite preview --host 127.0.0.1 --port 5173",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "tsx tests/e2e.ts",
+    "seed": "tsx server/seed.ts",
+    "check": "tsc -p tsconfig.server.json --noEmit && vue-tsc --noEmit",
+    "setup": "npm install && playwright install chromium"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "better-sqlite3": "^12.6.2",
+    "playwright": "^1.58.2",
+    "vue": "^3.5.0",
+    "yaml": "^2.8.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.0.0"
+  }
+}
