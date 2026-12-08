@@ -11,7 +11,7 @@
 - 执行器：Playwright确定性定位、输入、点击、等待、提取和断言；可选Midscene语义适配器。
 - 执行安全：确认记录绑定用例SHA-256和项目环境，HMAC签名、10分钟有效期、修改后重新确认、站点白名单。
 - 报告：SQLite保存执行快照和步骤记录，逐步截图、实际/预期结果、耗时、首个失败定位、取消任务。
-- Vue 3工作台：需求输入、YAML编辑校验、保存、确认执行、历史任务、报告展示。
+- React 19工作台：需求输入、YAML编辑校验、保存、确认执行、历史任务、报告展示。
 
 ## 快速启动
 
@@ -97,7 +97,7 @@ server/database.ts     SQLite（node:sqlite）与授权、执行快照
 server/mcp.ts          MCP服务端、客户端和9个工具
 server/executor.ts     Playwright执行、截图与断言
 server/http.ts         HTTP API、静态资源服务
-src/                   Vue 3工作台
+src/                   React 19工作台（App.tsx / WorkspaceView.tsx / useWorkspace.ts）
 demo-site/             独立被测酒店网站
 tests/                 单元、授权和端到端测试
 ```
@@ -105,7 +105,7 @@ tests/                 单元、授权和端到端测试
 ## 验证命令
 
 ```powershell
-npm run check       # TypeScript与Vue类型检查
+npm run check       # TypeScript与React前端类型检查
 npm test            # YAML校验、MCP、授权与防篡改测试
 npm run test:e2e    # 真实Chromium端到端与失败定位
 npm run build       # 生产构建

@@ -2,7 +2,7 @@
 
 ## 已完成范围
 
-本工程不是界面原型：真实MCP客户端/服务端、SQLite、Playwright浏览器和Vue工作台已经连通。
+本工程不是界面原型：真实MCP客户端/服务端、SQLite、Playwright浏览器和React工作台已经连通。
 
 核心链路：
 
@@ -11,7 +11,7 @@
 ### 技术实现
 
 - TypeScript + Node.js：后端编排、HTTP API、执行器与工具服务。
-- Vue 3 + Vite：测试工作台、历史记录和报告界面。
+- React 19 + Vite：测试工作台、历史记录和报告界面。
 - 官方MCP SDK：9个工具，InMemory传输，HTTP业务API统一调用MCP客户端。
 - Playwright + Chromium：真实页面操作、元素断言、截图、失败定位。
 - node:sqlite（Node内置）：项目、用例、执行授权、任务与步骤结果。无需编译原生模块。
@@ -23,7 +23,7 @@
 
 ### 自动检查
 
-- `npm run check`：TypeScript和Vue类型检查通过。
+- `npm run check`：TypeScript（后端 + React前端）类型检查通过。
 - `npm test`：4项通过。
   - YAML合法用例与规范化。
   - 语法、未知字段、缺断言和超时越界拦截。
@@ -37,7 +37,7 @@
 
 ### 界面实测
 
-在Vue工作台依次执行：
+在React工作台依次执行：
 
 1. 酒店搜索：7步通过，实际匹配3家酒店，断言“至少1家”通过。
 2. 正确账号登录：6步通过，实际显示“登录成功，欢迎回来！”。

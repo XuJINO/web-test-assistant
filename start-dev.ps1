@@ -6,7 +6,7 @@ Set-Location $root
 # was interrupted. Clean it and reinstall instead of trusting the directory.
 function Test-Deps {
     if (-not (Test-Path 'node_modules')) { return $false }
-    foreach ($pkg in @('playwright', 'vue', '@modelcontextprotocol/sdk')) {
+    foreach ($pkg in @('playwright', 'react', '@modelcontextprotocol/sdk')) {
         if (-not (Test-Path (Join-Path 'node_modules' $pkg))) { return $false }
     }
     return $true
