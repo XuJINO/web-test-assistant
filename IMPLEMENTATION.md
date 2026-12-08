@@ -14,7 +14,7 @@
 - Vue 3 + Vite：测试工作台、历史记录和报告界面。
 - 官方MCP SDK：9个工具，InMemory传输，HTTP业务API统一调用MCP客户端。
 - Playwright + Chromium：真实页面操作、元素断言、截图、失败定位。
-- better-sqlite3：项目、用例、执行授权、任务与步骤结果。
+- node:sqlite（Node内置）：项目、用例、执行授权、任务与步骤结果。无需编译原生模块。
 - Zod + YAML：结构约束和语义校验。
 - OpenAI兼容API：结构化JSON生成，首次生成+2次校验反馈。
 - Midscene：保留可选语义驱动接口，不作为默认确定性链路的运行依赖。

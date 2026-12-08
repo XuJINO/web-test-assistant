@@ -15,7 +15,7 @@
 
 ## 快速启动
 
-要求：Node.js 22.12+（已在Node 24验证）、Windows PowerShell。
+要求：Node.js 22.13+（已在Node 24验证）、Windows PowerShell。
 
 ```powershell
 cd web-test-assistant
@@ -31,6 +31,16 @@ npm start
 演示网站：http://127.0.0.1:3000/demo/
 
 也可以运行`./start.ps1`。开发模式（前端热更新）运行`./start-dev.ps1`，访问http://127.0.0.1:5173 。
+
+### 依赖说明
+
+数据存储使用Node内置`node:sqlite`，无需编译原生模块、无需安装数据库服务，`npm install`不会触发C++构建。因此不需要Visual Studio Build Tools或Python。
+
+若Node版本低于22.13，`node:sqlite`需要`--experimental-sqlite`参数且API不稳定；请升级到22.13以上。检查版本：
+
+```powershell
+node -v
+```
 
 ### 操作步骤
 
@@ -76,7 +86,7 @@ npm start
 ```text
 shared/case-schema.ts  YAML/Zod契约与校验
 server/generator.ts    模型API、离线模板、有限校验反馈
-server/database.ts     SQLite与授权、执行快照
+server/database.ts     SQLite（node:sqlite）与授权、执行快照
 server/mcp.ts          MCP服务端、客户端和9个工具
 server/executor.ts     Playwright执行、截图与断言
 server/http.ts         HTTP API、静态资源服务

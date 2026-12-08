@@ -1,4 +1,4 @@
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
@@ -12,13 +12,13 @@ export type StepResult = {
 };
 
 export class Store {
-  readonly db: Database.Database;
+  readonly db: DatabaseSync;
   constructor(path = process.env.DATABASE_PATH || './data/assistant.db', baseUrl = `http://127.0.0.1:${process.env.PORT || 3000}`) {
     const absolute = path === ':memory:' ? path : resolve(path);
     if (absolute !== ':memory:') mkdirSync(dirname(absolute), { recursive: true });
-    this.db = new Database(absolute);
-    this.db.pragma('journal_mode = WAL');
-    this.db.pragma('foreign_keys = ON');
+    this.db = new DatabaseSync(absolute);
+    this.db.exec('PRAGMA journal_mode = WAL');
+    this.db.exec('PRAGMA foreign_keys = ON');
     this.db.exec(`
       CREATE TABLE IF NOT EXISTS projects (
         id TEXT PRIMARY KEY, name TEXT NOT NULL, base_url TEXT NOT NULL,

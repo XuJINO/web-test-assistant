@@ -1,8 +1,25 @@
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 Set-Location $root
-if (-not (Test-Path 'node_modules')) { npm install }
-Write-Host '请先执行一次：npx playwright install chromium'
-Write-Host '工作台：http://127.0.0.1:5173  后端：http://127.0.0.1:3000'
+
+# If node_modules exists but key packages are missing, the previous npm install
+# was interrupted. Clean it and reinstall instead of trusting the directory.
+function Test-Deps {
+    if (-not (Test-Path 'node_modules')) { return $false }
+    foreach ($pkg in @('playwright', 'vue', '@modelcontextprotocol/sdk')) {
+        if (-not (Test-Path (Join-Path 'node_modules' $pkg))) { return $false }
+    }
+    return $true
+}
+
+if (-not (Test-Deps)) {
+    if (Test-Path 'node_modules') {
+        Write-Host 'Dependencies incomplete, cleaning node_modules and reinstalling...'
+        Remove-Item 'node_modules' -Recurse -Force
+    }
+    npm install
+}
+Write-Host 'Run once if needed: npx playwright install chromium'
+Write-Host 'Workbench: http://127.0.0.1:5173   Backend: http://127.0.0.1:3000'
 npm run seed
 npm exec concurrently --yes -- -k -n api,web "npm run dev" "npm exec vite -- --host 127.0.0.1 --port 5173"

@@ -4,7 +4,7 @@
   "private": true,
   "description": "基于大语言模型与MCP的Web UI自动化测试助手",
   "type": "module",
-  "engines": { "node": ">=22.12.0" },
+  "engines": { "node": ">=22.13.0" },
   "scripts": {
     "dev": "tsx server/index.ts",
     "build": "tsc -p tsconfig.server.json && vite build",
@@ -18,14 +18,12 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",
-    "better-sqlite3": "^12.6.2",
     "playwright": "^1.58.2",
     "vue": "^3.5.0",
     "yaml": "^2.8.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24.0.0",
     "@vitejs/plugin-vue": "^6.0.0",
     "tsx": "^4.20.0",
