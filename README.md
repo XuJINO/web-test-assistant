@@ -21,7 +21,6 @@
 cd web-test-assistant
 npm install
 npx playwright install chromium
-npm run build
 npm run seed
 npm start
 ```
@@ -31,6 +30,14 @@ npm start
 演示网站：http://127.0.0.1:3000/demo/
 
 也可以运行`./start.ps1`。开发模式（前端热更新）运行`./start-dev.ps1`，访问http://127.0.0.1:5173 。
+
+### 关于构建产物
+
+`dist/`与`dist-server/`被`.gitignore`排除，不随仓库分发。因此全新克隆的仓库里没有编译产物。
+
+`npm start`会先执行`prestart`检查：若缺少构建产物则自动运行一次`npm run build`，再启动服务。也可以手动先执行`npm run build`。
+
+如果`npm start`报`Cannot find module ...\dist-server\server\index.js`，说明构建未成功，检查是否已`npm install`（`build`依赖`typescript`与`vite`，属devDependencies）。
 
 ### 依赖说明
 

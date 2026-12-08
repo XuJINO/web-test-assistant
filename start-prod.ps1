@@ -25,7 +25,6 @@ if (-not (Test-Deps)) {
     }
     npm install
 }
-if (-not (Test-Path 'dist')) { npm run build }
-if (-not (Test-Path 'dist-server/server/index.js')) { npm run build }
+# npm start runs prestart, which builds automatically when artifacts are missing.
 npm run seed
 npm start

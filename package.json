@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "tsx server/index.ts",
     "build": "tsc -p tsconfig.server.json && vite build",
+    "prestart": "node scripts/prestart.mjs",
     "start": "node dist-server/server/index.js",
     "preview": "vite preview --host 127.0.0.1 --port 5173",
     "test": "tsx --test tests/*.test.ts",
