@@ -1,0 +1,45 @@
+server/http.ts
+  s_1d04b84a754543::t_0f381c4f72c3fb 56-61
+  s_1d04b84a754543::t_66bc35f92822ab 74-82
+  s_1d04b84a754543::t_2388feb8462abc 8
+src/WorkspaceView.tsx
+  s_1d04b84a754543::t_4d11547d6dbf79 226-231
+  s_1d04b84a754543::t_63b3c3a9ec31a7 161
+start.ps1
+  s_1d04b84a754543::t_3d216347509745 21-24,27-31,34,36-45
+  s_1d04b84a754543::t_a05e73e83297e4 35
+  s_1d04b84a754543::t_4705d449ca5dac 25-26
+  s_1d04b84a754543::t_8f664a60325e95 32-33
+src/useWorkspace.ts
+  s_1d04b84a754543::t_ab234b5014d81b 59,64,71-75
+  s_1d04b84a754543::t_1038156c212cb4 258
+  s_1d04b84a754543::t_3b8b87c7979b26 40-41
+README.md
+  s_1d04b84a754543::t_294c5f1c7f32b2 34-56
+start-dev.ps1
+  s_1d04b84a754543::t_2d2f900eadd0c3 22-28,31-43
+  s_1d04b84a754543::t_64b3788b575d3d 29-30
+.gitignore
+  s_1d04b84a754543::t_b9425e45a2b6c9 8
+server/browser-check.ts
+  s_1d04b84a754543::t_2e7fca3e58ca61 1-31
+server/executor.ts
+  s_1d04b84a754543::t_f97af56d6a5113 59-67
+  s_1d04b84a754543::t_473eaf623a8a35 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "b7470a69251b08b13bc6b9241358f40fb2b845d3",
+  "prompts": {},
+  "sessions": {
+    "s_1d04b84a754543": {
+      "agent_id": {
+        "tool": "iclaw",
+        "id": "e6914f86",
+        "model": "unknown"
+      },
+      "human_author": "Jin Xu （徐缙） <1541742536@qq.com>"
+    }
+  }
+}
