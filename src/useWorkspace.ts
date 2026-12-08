@@ -37,6 +37,8 @@ export function useWorkspace() {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState(false);
+  // 未安装 Chromium 时执行必然失败，提前在界面提示，避免白跑一次任务。
+  const [browserHint, setBrowserHint] = useState('');
 
   const activeCase = useMemo(
     () => cases.find(item => item.id === selectedCaseId),
@@ -54,17 +56,23 @@ export function useWorkspace() {
   );
 
   const load = useCallback(async () => {
-    const [projectData, caseData, runData, toolData] = await Promise.all([
+    const [projectData, caseData, runData, toolData, healthData] = await Promise.all([
       api('/api/projects'),
       api('/api/cases'),
       api('/api/runs'),
       api('/api/tools'),
+      api('/api/health'),
     ]);
     const freshCases = caseData.cases as CaseRecord[];
     setProjects(projectData.projects as Project[]);
     setCases(freshCases);
     setRuns(runData.runs as Run[]);
     setTools(toolData.tools as McpTool[]);
+    setBrowserHint(
+      healthData.browserAvailable === false
+        ? `未安装 Chromium 浏览器，执行会失败。请先运行：${healthData.browserHint}`
+        : '',
+    );
 
     // 报告存在时同步刷新，保持轮询期间步骤结果实时更新。
     const reportId = reportIdRef.current;
@@ -247,6 +255,7 @@ export function useWorkspace() {
     notice,
     error,
     confirmed,
+    browserHint,
     dirty,
     activeCase,
     firstFailed,

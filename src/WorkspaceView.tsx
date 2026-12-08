@@ -158,6 +158,7 @@ export function WorkspaceView({
     error,
     dirty,
     firstFailed,
+    browserHint,
     setRequirement,
     setYaml,
     setConfirmed,
@@ -222,6 +223,12 @@ export function WorkspaceView({
           </div>
         ) : null}
         {notice ? <div className="alert success-alert">{notice}</div> : null}
+        {browserHint ? (
+          <div className="alert error-alert">
+            <strong>缺少浏览器</strong>
+            {browserHint}
+          </div>
+        ) : null}
 
         <section id="workspace" className="workspace-grid">
           <div className="editor-column">

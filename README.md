@@ -31,6 +31,29 @@ npm start
 
 也可以运行`./start.ps1`。开发模式（前端热更新）运行`./start-dev.ps1`，访问http://127.0.0.1:5173 。
 
+### 浏览器二进制
+
+`npm install` 只安装 `playwright` 这个 npm 包，**浏览器本体需要单独下载**。若跳过这一步，页面仍能打开，但点击“确认并执行”会失败：
+
+```
+Error: browserType.launch: Executable doesn't exist at ...\chromium_headless_shell-xxxx\...
+```
+
+修复：
+
+```powershell
+npx playwright install chromium
+```
+
+`./start.ps1` 已内置检测，缺失时自动下载。手工启动时，工作台顶部会显示“缺少浏览器”的红色提示，服务端启动日志也会打印警告；执行器会直接返回可读错误而不是原始堆栈。
+
+国内网络下载较慢时，可设置镜像后重试：
+
+```powershell
+$env:PLAYWRIGHT_DOWNLOAD_HOST='https://npmmirror.com/mirrors/playwright'
+npx playwright install chromium
+```
+
 ### 依赖安装与镜像源
 
 `package-lock.json`中的`resolved`地址统一使用公共源`registry.npmjs.org`，不绑定任何公司内网镜像。`npm`会把该主机名按当前`registry`配置自动替换，因此：

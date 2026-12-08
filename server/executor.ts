@@ -3,6 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { validateCase, type TestCase, type TestStep } from '../shared/case-schema.js';
 import { Store, type RunStatus, type StepResult } from './database.js';
+import { checkChromium } from './browser-check.js';
 
 export interface SemanticDriver {
   input(page: Page, target: string, value: string): Promise<void>;
@@ -55,6 +56,15 @@ export class TestExecutor {
     const artifactDir = resolve(process.env.ARTIFACTS_DIR || './data/artifacts', runId);
     await mkdir(artifactDir, { recursive: true });
     this.store.updateRun(runId, { status: 'running', startedAt: new Date().toISOString() });
+    const browserCheck = checkChromium();
+    if (!browserCheck.available) {
+      this.store.updateRun(runId, {
+        status: 'error',
+        finishedAt: new Date().toISOString(),
+        error: `未安装 Chromium 浏览器，无法执行。请先运行：${browserCheck.hint}`,
+      });
+      return this.store.getRun(runId);
+    }
     const browser = await chromium.launch({ headless: true });
     let status: RunStatus = 'passed';
     let fatalError: string | undefined;

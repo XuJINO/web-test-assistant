@@ -18,6 +18,31 @@ if (-not (Test-Deps)) {
     }
     npm install
 }
+
+# npm install only installs the playwright package; the browser binary is
+# downloaded separately by `playwright install chromium`. Without it, test
+# execution fails at launch, so check and pull it once if missing.
+# Note: this check script must live inside the project dir, otherwise node
+# cannot resolve the playwright package from node_modules.
+$browserCheck = @'
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+let p = '';
+try { p = chromium.executablePath(); } catch {}
+const ok = Boolean(p) ? existsSync(p) : false;
+process.exit(ok ? 0 : 1);
+'@
+$checkFile = Join-Path $PSScriptRoot '_browser-check.mjs'
+Set-Content -Path $checkFile -Value $browserCheck -Encoding ascii
+node $checkFile
+if ($LASTEXITCODE -ne 0) {
+    Write-Host 'Chromium not found, downloading (this may take a few minutes)...'
+    npx playwright install chromium
+} else {
+    Write-Host 'Chromium ready.'
+}
+Remove-Item $checkFile -Force -ErrorAction SilentlyContinue
+
 # npm start runs prestart, which builds automatically when artifacts are missing.
 npm run seed
 npm start

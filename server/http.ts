@@ -5,6 +5,7 @@ import { Store } from './database.js';
 import { TestExecutor } from './executor.js';
 import { TestingMcp } from './mcp.js';
 import { generateCase } from './generator.js';
+import { checkChromium } from './browser-check.js';
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -52,6 +53,12 @@ export async function startHttp(port = Number(process.env.PORT || 3000)) {
   console.log(`\nWeb UI测试助手已启动：http://127.0.0.1:${port}`);
   console.log(`演示被测网站：http://127.0.0.1:${port}/demo/`);
   console.log(`MCP：官方SDK InMemory客户端/服务端，9个工具已注册`);
+  const browser = checkChromium();
+  if (!browser.available) {
+    console.warn('\n[警告] 未检测到 Chromium，测试执行会失败。');
+    console.warn(`请先执行：${browser.hint}`);
+    if (browser.executablePath) console.warn(`期望路径：${browser.executablePath}`);
+  }
   const shutdown = async () => {
     await mcp.close();
     store.close();
@@ -64,7 +71,15 @@ export async function startHttp(port = Number(process.env.PORT || 3000)) {
 
 async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL, mcp: TestingMcp) {
   const route = `${req.method} ${url.pathname}`;
-  if (route === 'GET /api/health') return json(res, 200, { status: 'ok', llmConfigured: Boolean(process.env.LLM_API_KEY) });
+  if (route === 'GET /api/health') {
+    const browser = checkChromium();
+    return json(res, 200, {
+      status: 'ok',
+      llmConfigured: Boolean(process.env.LLM_API_KEY),
+      browserAvailable: browser.available,
+      browserHint: browser.available ? undefined : browser.hint,
+    });
+  }
   if (route === 'GET /api/projects') return json(res, 200, await mcp.call('list_projects'));
   if (route === 'GET /api/tools') return json(res, 200, { tools: await mcp.listTools() });
   if (route === 'GET /api/cases') return json(res, 200, await mcp.call('get_case'));

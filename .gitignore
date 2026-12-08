@@ -5,3 +5,4 @@ data/
 .env
 *.log
 _debug.ts
+_browser-check.mjs
