@@ -31,6 +31,27 @@ npm start
 
 也可以运行`./start.ps1`。开发模式（前端热更新）运行`./start-dev.ps1`，访问http://127.0.0.1:5173 。
 
+### 依赖安装与镜像源
+
+`package-lock.json`中的`resolved`地址统一使用公共源`registry.npmjs.org`，不绑定任何公司内网镜像。`npm`会把该主机名按当前`registry`配置自动替换，因此：
+
+- 公司内网环境：使用已配置的镜像，无需改动。
+- 外部网络环境：直接走公共源，不会因为访问内网镜像而卡住。
+
+若`npm install`卡住或超时，先确认能访问自己的`registry`：
+
+```powershell
+npm config get registry
+```
+
+再按需临时指定源（不改配置文件）：
+
+```powershell
+npm install --registry https://registry.npmjs.org/
+```
+
+不要手工把锁文件改回内网地址：`npm`默认的`replace-registry-host=npmjs`只替换`registry.npmjs.org`，内网主机名不会被替换，会让其他机器持续卡在连接内网。
+
 ### 关于构建产物
 
 `dist/`与`dist-server/`被`.gitignore`排除，不随仓库分发。因此全新克隆的仓库里没有编译产物。
